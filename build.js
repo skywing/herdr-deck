@@ -11,6 +11,7 @@ async function build() {
   for (const f of fs.readdirSync('src').filter((x) => x.endsWith('.js')))
     fs.copyFileSync('src/' + f, dir + '/' + f)
   fs.cpSync('node_modules/ws', dir + '/node_modules/ws', { recursive: true })
+  fs.copyFileSync('LICENSE', dir + '/LICENSE')
   fs.copyFileSync('node_modules/lucide/LICENSE', dir + '/Lucide-LICENSE')
   const actions = [],
     icons = {}

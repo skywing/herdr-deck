@@ -4,9 +4,15 @@ Control [Herdr Desktop](https://github.com/herdrdev/herdr-app) on macOS with thr
 
 When a coding agent needs input, press **Waiting** to bring its terminal into view. The key moves focus without answering the prompt. **Done** takes you to finished work. You can check Claude and Codex allowances or inspect a local oMLX server without leaving your editor.
 
-![Control page with sample usage gauges, agent counts, pane controls, hardware monitor and three navigation knobs](docs/control.png)
+## Page previews
 
-*Control page mockup with sample readings. The wide CPU, RAM and GPU display comes from Ulanzi Studio.*
+| 1 · Control | 2 · Automation |
+| :---: | :---: |
+| [![Control with usage gauges, agent counts and pane controls](docs/control.png)](docs/control.png) | [![Automation with coding prompts, tests and Git commands](docs/automation.png)](docs/automation.png) |
+| **3 · Monitor** | **4 · Local AI** |
+| [![Monitor with Claude and Codex limits, token totals and agent counts](docs/monitor.png)](docs/monitor.png) | [![Local AI with oMLX performance, loaded models and daily tokens](docs/local-ai.png)](docs/local-ai.png) |
+
+*Select a screenshot to open it at full size. The simulator uses sample readings. On the deck, Ulanzi Studio supplies the wide CPU, RAM and GPU display.*
 
 **Project status** — Community project for the D200X and Herdr App + Core. The build, simulated Studio events and local metrics have been tested. Physical key behavior, display modes and page switching still need confirmation across hardware and Studio versions. This plugin uses the desktop app CLI. Herdr TUI shortcuts are separate.
 
@@ -96,10 +102,14 @@ Keep any custom rates you want from `~/.config/herdr-deck/` before removing the 
 
 ## Development
 
-Start with [the action catalog](src/catalog.js), [Herdr commands](src/control.js), [Studio event handling](src/main.js), [usage aggregation](src/usage.js) and [oMLX requests](src/omlx.js). Run `npm run build` before `npm test`. Use `npm run artwork` to regenerate the README image. The files under `dist/` and the standalone HTML simulator are generated locally.
+Start with [the action catalog](src/catalog.js), [Herdr commands](src/control.js), [Studio event handling](src/main.js), [usage aggregation](src/usage.js) and [oMLX requests](src/omlx.js). Run `npm run build` before `npm test`. To regenerate the four simulator screenshots, run `npx playwright-core install chromium` once, then `npm run artwork` after building. The files under `dist/` and the standalone HTML simulator are generated locally.
 
 The optional `node smoke.js` check runs the installed plugin in Studio's bundled Node runtime against a temporary loopback simulator. It reads real Herdr, Codex and oMLX metrics. The automated build uses fixtures instead. The two `update-*.js` scripts are migrations for older local profiles and are unnecessary for new installations.
 
 For a hardware report, include your macOS, Studio and Herdr versions, the affected page, and the expected and observed behavior. Redact API keys, terminal content and personal paths.
+
+## License
+
+Herdr Deck is available under the [MIT License](LICENSE).
 
 Icons come from [Lucide](docs/Lucide-LICENSE.txt). The plugin build includes the Lucide and ws license notices.

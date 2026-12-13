@@ -12,11 +12,13 @@
     "ws": "8.23.1"
   },
   "devDependencies": {
-    "sharp": "0.35.6",
-    "lucide": "0.525.0"
+    "lucide": "0.525.0",
+    "playwright-core": "1.62.1",
+    "sharp": "0.35.6"
   },
   "description": "Ulanzi D200X controls for Herdr App and Core on macOS, with Claude, Codex and local oMLX metrics.",
   "engines": {
     "node": ">=22.12.0"
-  }
+  },
+  "license": "MIT"
 }
