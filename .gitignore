@@ -1,0 +1,24 @@
+# Dependencies and build products
+node_modules/
+dist/
+/herdr-deck.html
+coverage/
+*.log
+*.tmp
+.DS_Store
+
+# Local credentials, settings, telemetry and Studio exports
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.jsonl
+*.sqlite*
+*.db
+settings.json*
+rates.json
+*.ulanziProfile/
+*.ulanziDeckProfile
+*.ulanziPlugin/
+bak/

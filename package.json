@@ -1,0 +1,22 @@
+{
+  "name": "herdr-deck",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test.js",
+    "deploy": "node install.js",
+    "artwork": "node docs/artwork.js"
+  },
+  "dependencies": {
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6",
+    "lucide": "0.525.0"
+  },
+  "description": "Ulanzi D200X controls for Herdr App and Core on macOS, with Claude, Codex and local oMLX metrics.",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

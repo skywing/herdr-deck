@@ -1,0 +1,74 @@
+<!doctype html><meta charset="utf-8" /><style>
+  body {
+    font: 14px system-ui;
+    color: #eee;
+    background: #25272a;
+    margin: 14px;
+  }
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+    background: #14161b;
+    padding: 8px;
+    border: 1px solid #60646e;
+    border-radius: 6px;
+  }
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  button {
+    margin: 10px 0;
+  }
+  p {
+    color: #aeb7c4;
+  }
+</style>
+<strong id="name"></strong>
+<p id="help"></p>
+<textarea rows="5" id="value"></textarea><button>Save</button> <span></span>
+<script>
+  const config = __CONFIG__,
+    q = new URLSearchParams(location.search),
+    el = (s) => document.querySelector(s)
+  el('#name').textContent = config.name
+  el('#help').textContent = config.help
+  el('#value').value = config.value
+  if (!config.field) {
+    el('button').hidden = true
+    el('textarea').hidden = true
+  } else {
+    const socket = new WebSocket('ws://127.0.0.1:' + (Number(q.get('port')) || 3906))
+    const send = (cmd, param) =>
+      socket.send(
+        JSON.stringify({
+          uuid: config.uuid,
+          actionid: q.get('actionId'),
+          key: q.get('key'),
+          cmd,
+          param,
+          code: 0,
+        }),
+      )
+    socket.onopen = () => send('connected')
+    socket.onmessage = (e) => {
+      const m = JSON.parse(e.data)
+      if (['add', 'paramfromapp'].includes(m.cmd))
+        el('textarea').value = m.param?.[config.field] || config.value
+    }
+    el('button').onclick = () => {
+      try {
+        const s = el('textarea').value.trim() || config.value
+        if (config.field === 'argv') {
+          const a = JSON.parse(s)
+          if (!Array.isArray(a) || !a[0] || !a.every((x) => typeof x === 'string')) throw Error()
+        }
+        send('paramfromplugin', { [config.field]: s })
+        el('span').textContent = 'Sent to Studio'
+      } catch {
+        el('span').textContent = 'Check value and connection'
+      }
+    }
+  }
+</script>

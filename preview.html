@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Herdr / D200X</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101215;
+      color: #f6f7f9;
+      font: 16px system-ui;
+      margin: 5vh auto;
+      padding: 0 3vw;
+      max-width: 840px;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    small,
+    footer {
+      font: 12px monospace;
+      color: #adb6bf;
+    }
+    h1 {
+      letter-spacing: -1px;
+    }
+    main {
+      background: #212429;
+      border: 1px solid #414549;
+      padding: 3%;
+      border-radius: 26px;
+      box-shadow: 0 16px 36px #0005;
+      margin: 14px 0 24px;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.3vw;
+      gap: min(1.3vw, 14px);
+    }
+    button {
+      cursor: pointer;
+      font: 600 clamp(10px, 2vw, 16px) system-ui;
+      color: inherit;
+      background: #101316;
+      border: 1px solid #45484e;
+      border-radius: 12px;
+      box-shadow: 0 3px 3px #0008;
+      padding: 0;
+    }
+    section button {
+      aspect-ratio: 1.18;
+    }
+    b {
+      display: block;
+      font-size: clamp(16px, 3.6vw, 31px);
+      margin-bottom: 4px;
+      color: var(--ink, #b4c6dd);
+    }
+    button:hover,
+    button:focus-visible {
+      background: #283039;
+      outline: 2px solid var(--ink, #a1aec0);
+    }
+    aside {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 2%;
+      margin-top: 4%;
+      align-items: center;
+    }
+    div {
+      text-align: center;
+      font-size: clamp(10px, 1.8vw, 15px);
+    }
+    aside button {
+      width: 22%;
+      height: 36px;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+    aside button:nth-child(2) {
+      width: 56%;
+      aspect-ratio: 1;
+      height: auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #32373d, #191b1f);
+      border: 3px double #74797e;
+      box-shadow: 0 4px 7px black;
+      margin-bottom: 8px;
+    }
+    aside div:first-child button {
+      width: 38%;
+      border-radius: 8px;
+      background: #17191c;
+      height: 38px;
+      margin: 4%;
+      border: 1px solid #50555c;
+    }
+    output {
+      display: block;
+      line-height: 1.6;
+      color: #aae7cf;
+      min-height: 4em;
+    }
+    footer {
+      line-height: 1.6;
+    }
+    @media (max-width: 500px) {
+      section button {
+        aspect-ratio: 0.9;
+      }
+      main {
+        border-radius: 15px;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      small,
+      footer {
+        font-size: 10px;
+      }
+    }
+    section button {
+      aspect-ratio: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .system {
+      grid-column: span 2;
+      background: #10151f;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      border-radius: 12px;
+      border: 1px solid #253043;
+    }
+    .system span {
+      font: 600 clamp(10px, 2vw, 16px) system-ui;
+      color: #b8c8da;
+    }
+    .system b {
+      color: #edf4ff;
+      font-size: clamp(13px, 3vw, 25px);
+    }
+    .system i {
+      display: block;
+      width: 100%;
+      height: 5px;
+      border-radius: 5px;
+      margin-top: 8px;
+      background: linear-gradient(to right, var(--c) var(--n), #293548 var(--n));
+    }
+    section svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: min(17vw, 135px);
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav button {
+      padding: 9px 12px;
+      border: 0;
+      color: #a6b3c7;
+    }
+    nav button.active {
+      background: #abecd1;
+      color: #102522;
+    }
+    output {
+      margin-top: 16px;
+    }
+    body {
+      margin: 2vh auto;
+      max-width: 760px;
+    }
+  </style>
+  <header>
+    <h1>Herdr <small>/ D200X</small></h1>
+    <small>SIMULATOR · SAMPLE DATA</small>
+  </header>
+  <nav></nav>
+  <main>
+    <section></section>
+    <aside></aside>
+  </main>
+  <output aria-live="polite"></output>
+  <footer>
+    Click a key to try it. Use the arrows or scroll over a dial to turn it. Press the center to
+    click.<br />Herdr for macOS · ⌘ Command · ⌥ Option · ⇧ Shift. All actions stay in this browser.
+  </footer>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      say = (t) => ($('output').textContent = t)
+    function btn(parent, label, fn) {
+      let b = document.createElement('button')
+      b.innerHTML = label
+      b.onclick = action(fn)
+      parent.append(b)
+      return b
+    }
+
+    const { pages, items, icons, prompts, commands } = __CATALOG__
+    const colors = { r: '#ff7280', y: '#ffcc69', g: '#62e4ae' },
+      esc = String
+    __RENDER__
+    let index = 0,
+      armed = 0
+    const action = (f) => f
+    const demo = {
+      claude: ['62%', '1h 24m', 62],
+      codex: ['34%', '42m', 34],
+      blocked: [2, 'agents'],
+      done: [3, 'agents'],
+      working: [5, 'agents'],
+      idle: [1, 'agent'],
+      claude7: ['41%', '3d 2h', 41],
+      codex7: ['68%', '4d 1h', 68],
+      ct: ['128K', 'tokens'],
+      xt: ['86K', 'tokens'],
+      cost: ['$12.40', 'today'],
+      context: ['45%', 'Used'],
+    }
+    Object.assign(demo, {
+      mlserver: ['Online', 'Refresh'],
+      mlspeed: ['68.4', 'Avg tok/s'],
+      mlmem: ['33.7', 'GiB used'],
+      mlcache: ['92%', 'Session', 92],
+      mlreq: [2, '1 queued'],
+      mldeep: ['Off', 'Not loaded'],
+      mlflash: ['Off', 'Not loaded'],
+      mlqwen: ['Loaded', '2 active'],
+      mlloaded: [1, 'models'],
+      mlin: ['360K', 'Today'],
+      mlout: ['90K', 'Today'],
+      mltoday: ['450K', 'Today'],
+    })
+    demo.claude5 = demo.claude
+    demo.codex5 = demo.codex
+    const hints = {
+      mlweb: 'Open the local oMLX dashboard',
+      mlserver: 'Refresh oMLX stats and today’s usage',
+      sidebar: '⌘B · Toggle sidebar',
+      right: '⌘D · Split right',
+      down: '⌘⇧D · Split down',
+      zoom: '⌘⇧Return · Toggle zoom',
+      tab: '⌘T · New tab',
+      git: '⌘G · Git view',
+      shell: 'Open a shell in a new pane',
+      newclaude: 'Launch Claude Code in a new tab',
+      newcodex: 'Launch Codex in a new tab',
+      resumeclaude: 'Resume Claude Code',
+      resumecodex: 'Resume Codex',
+      picker: '⌘P · Find a space, tab or agent',
+      history: 'Seven days of combined token usage',
+      refresh: 'Refresh usage and agents',
+    }
+    function page(n) {
+      index = (n + pages.length) % pages.length
+      armed = 0
+      $('section').replaceChildren()
+      pages[index].keys.forEach((id) => {
+        const button = btn($('section'), svg(id, icons[id], demo[id]), () => {
+          if (id === 'close') {
+            say(
+              armed > Date.now()
+                ? 'Close requested · ⌘⇧W'
+                : 'Press again within 3 seconds to close this pane',
+            )
+            armed = armed > Date.now() ? 0 : Date.now() + 3000
+            return
+          }
+          armed = 0
+          say(
+            prompts[id] ||
+              commands[id]?.join(' ') ||
+              hints[id] ||
+              (['blocked', 'idle', 'working', 'done'].includes(id)
+                ? 'Focus next matching agent · '
+                : '') +
+                items[id].name +
+                ' · ' +
+                demo[id]?.slice(0, 2).join(' '),
+          )
+        })
+        button.setAttribute('aria-label', items[id].name)
+      })
+      const monitor = document.createElement('div')
+      monitor.className = 'system'
+      monitor.innerHTML = [
+        ['CPU', 24, '#68caff'],
+        ['RAM', 68, '#c7a1ff'],
+        ['GPU', 12, '#62e4ae'],
+      ]
+        .map(
+          ([name, n, c]) =>
+            '<span>' +
+            name +
+            '<b>' +
+            n +
+            '%</b><i style="--n:' +
+            n +
+            '%;--c:' +
+            c +
+            '"></i></span>',
+        )
+        .join('')
+      $('section').append(monitor)
+      Array.from($('nav').children).forEach((e, i) => (e.className = i === index ? 'active' : ''))
+      say(
+        pages[index].name +
+          ' · ' +
+          (index === 2
+            ? 'Percentages show remaining allowance.'
+            : 'Select a key to preview its action.'),
+      )
+    }
+    pages.forEach((p, i) => btn($('nav'), i + 1 + '  ' + p.name, () => page(i)))
+    page(0)
+    const group = () => $('aside').appendChild(document.createElement('div'))
+    let navkeys = group()
+    btn(navkeys, '‹', () => page(index - 1))
+    btn(navkeys, '›', () => page(index + 1))
+    let spaces = ['Store', 'API', 'Tools'].map((name) => ({
+        name,
+        t: 0,
+        tabs: ['Code', 'Tests', 'Logs'].map((name) => ({ name, p: 0 })),
+      })),
+      w = 0
+    function show(msg) {
+      let s = spaces[w],
+        t = s.tabs[s.t]
+      say(s.name + '  /  ' + t.name + '  /  Pane ' + (t.p + 1) + '  ·  ' + msg)
+    }
+    ;['Panes', 'Tabs', 'Spaces'].forEach((label, i) => {
+      let d = group()
+      function turn(n) {
+        armed = 0
+        let s = spaces[w],
+          t = s.tabs[s.t]
+        if (i === 2) w = (w + n + 3) % 3
+        if (i === 1) s.t = (s.t + n + 3) % 3
+        if (i === 0) t.p = (t.p + n + 2) % 2
+        show(
+          [
+            'Custom pane cycle · pane.focus',
+            '⌘⇧' + (n > 0 ? ']' : '['),
+            '⌘⌥' + (n > 0 ? ']' : '['),
+          ][i],
+        )
+      }
+      btn(d, '‹', () => turn(-1))
+      btn(d, label[0], () => show(['⌘⇧Return · Toggle zoom', '⌘T · New tab', '⌘P · Picker'][i]))
+      btn(d, '›', () => turn(1))
+      d.append(document.createElement('br'), label)
+      let last = -Infinity
+      d.onwheel = (e) => {
+        e.preventDefault()
+        if (e.timeStamp - last > 130) {
+          turn(Math.sign(e.deltaY))
+          last = e.timeStamp
+        }
+      }
+    })
+    show('Turn a dial to change focus.')
+  </script>
+</html>
